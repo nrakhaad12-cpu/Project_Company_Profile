@@ -6,6 +6,8 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AdminStartupController;
 use App\Http\Controllers\LaporanStartupController;
+use App\Http\Controllers\AdminCompanyProfileController;
+use App\Http\Controllers\AdminArticleController;
 
 // Halaman publik
 Route::get('/', [StartupController::class, 'index'])
@@ -55,4 +57,14 @@ Route::delete('/admin/startups/{startup}', [AdminStartupController::class, 'dest
     // Simpan startup baru
     Route::post('/admin/startups', [AdminStartupController::class, 'store'])
         ->name('admin.startups.store');
+        
+            // CRUD Profil Perusahaan
+    Route::resource('/admin/company-profiles', AdminCompanyProfileController::class)
+        ->except(['show'])
+        ->names('admin.company-profiles');
+
+            // CRUD Artikel
+    Route::resource('/admin/articles', AdminArticleController::class)
+        ->except(['show'])
+        ->names('admin.articles');
 });

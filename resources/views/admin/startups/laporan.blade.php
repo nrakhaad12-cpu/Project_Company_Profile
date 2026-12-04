@@ -2,44 +2,25 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>Laporan Data Startup</title>
+    <title>Laporan Produk dan Layanan GarasiDrive</title>
     <style>
-        body {
-            font-family: sans-serif;
-            font-size: 12px;
-        }
-
-        h2 {
-            text-align: center;
-            margin-bottom: 20px;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        th, td {
-            border: 1px solid #333;
-            padding: 7px;
-            text-align: left;
-        }
-
-        th {
-            background-color: #eee;
-        }
+        body { font-family: sans-serif; font-size: 12px; }
+        h2 { text-align: center; margin-bottom: 20px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border: 1px solid #333; padding: 7px; text-align: left; }
+        th { background-color: #eee; }
     </style>
 </head>
 <body>
-    <h2>Laporan Data Startup Lokal</h2>
+    <h2>Laporan Produk dan Layanan GarasiDrive</h2>
 
     <table>
         <thead>
             <tr>
                 <th>No.</th>
-                <th>Nama Startup</th>
+                <th>Nama Produk/Layanan</th>
                 <th>Kategori</th>
-                <th>Kota</th>
+                <th>Lokasi</th>
                 <th>Website</th>
                 <th>Email</th>
             </tr>
@@ -56,7 +37,7 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="6">Belum ada data startup.</td>
+                    <td colspan="6">Belum ada produk atau layanan.</td>
                 </tr>
             @endforelse
         </tbody>

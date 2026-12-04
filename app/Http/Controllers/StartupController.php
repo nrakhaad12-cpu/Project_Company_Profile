@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Startup;
+use App\Models\CompanyProfile;
+use App\Models\Article;
 use Illuminate\Http\Request;
 
 class StartupController extends Controller
@@ -12,12 +14,12 @@ class StartupController extends Controller
         $query = Startup::query();
 
         if ($request->filled('q')) {
-            $search = $request->q;
+            $keyword = $request->q;
 
-            $query->where(function ($subQuery) use ($search) {
-                $subQuery->where('nama', 'like', "%{$search}%")
-                    ->orWhere('deskripsi', 'like', "%{$search}%")
-                    ->orWhere('kota', 'like', "%{$search}%"); 
+            $query->where(function ($q) use ($keyword) {
+                $q->where('nama', 'like', "%{$keyword}%")
+                    ->orWhere('deskripsi', 'like', "%{$keyword}%")
+                    ->orWhere('kota', 'like', "%{$keyword}%");
             });
         }
 
@@ -29,11 +31,23 @@ class StartupController extends Controller
 
         $kategoris = Startup::query()
             ->select('kategori')
+            ->whereNotNull('kategori')
             ->distinct()
             ->orderBy('kategori')
             ->pluck('kategori');
 
-        return view('welcome', compact('startups', 'kategoris'));
+        $profile = CompanyProfile::latest()->first();
+
+        $articles = Article::latest()
+            ->take(3)
+            ->get();
+
+        return view('welcome', compact(
+            'startups',
+            'kategoris',
+            'profile',
+            'articles'
+        ));
     }
 
     public function show(Startup $startup)
